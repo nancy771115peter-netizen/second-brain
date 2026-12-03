@@ -7,6 +7,7 @@ import * as Y from 'yjs';
 import { z } from 'zod';
 import { ProjectSchema, type Project, type Mutation } from '../src/shared.js';
 import { applyActions, DomainError, initialProject } from './domain.js';
+const MAX_ARCHIVE=100_000_000,MAX_UNPACKED=150_000_000,MAX_ENTRIES=5000;
 const hash=(bytes:Uint8Array)=>createHash('sha256').update(bytes).digest('hex');
 const safeId=(id:string)=>{if(!/^[a-zA-Z0-9_-]{1,200}$/.test(id))throw new DomainError('文件标识不合法。');return id;};
 function readableBody(encoded?:string):string{
@@ -45,11 +46,12 @@ export class ProjectStore {
     for(const n of Object.values(p.nodes))files[`readable/${safeId(n.id)}.md`]=strToU8(`# ${n.title}\n\n${n.summary}\n\n${readableBody(p.docs[n.docId])}\n\n---\n知识 ID：${n.id}\n原生正文：${n.docId}\n${n.deletedAt?'状态：回收站\n':''}正文与画布的完整可恢复状态保存在 project.json 的 docs 字段。\n`);
     files['readable/relations.json']=strToU8(JSON.stringify(p.relations,null,2));
     files['manifest.json']=strToU8(JSON.stringify({format:'course-second-brain',schemaVersion:1,projectId:p.id,revision:p.revision,files:Object.fromEntries(Object.entries(files).map(([k,v])=>[k,hash(v)]))},null,2));
-    return zipSync(files,{level:6});
+    if(Object.keys(files).length>MAX_ENTRIES||Object.values(files).reduce((size,data)=>size+data.length,0)>MAX_UNPACKED)throw new DomainError('数据超过 ZIP 备份上限，请先停止服务，再复制整个数据目录备份。');
+    const archive=zipSync(files,{level:6});if(archive.length>MAX_ARCHIVE)throw new DomainError('完整 ZIP 超过 100 MB，请先停止服务，再复制整个数据目录备份。');return archive;
   });}
   async restore(bytes:Uint8Array,expectedRevision:number){return this.serial(async()=>{
-    if(bytes.length>100_000_000)throw new DomainError('备份超过 100 MB，未修改当前项目。');
-    let total=0,count=0;let files:Record<string,Uint8Array>;try{files=unzipSync(bytes,{filter:f=>{total+=f.originalSize;count++;if(total>150_000_000||count>5000)throw new DomainError('备份展开后超出大小或条目限制。');if(f.name.includes('..')||f.name.startsWith('/')||f.name.includes('\\'))throw new DomainError('备份包含不合法路径。');return true;}});}catch(e){if(e instanceof DomainError)throw e;throw new DomainError('无法读取备份 ZIP。');}
+    if(bytes.length>MAX_ARCHIVE)throw new DomainError('备份超过 100 MB，未修改当前项目。');
+    let total=0,count=0;let files:Record<string,Uint8Array>;try{files=unzipSync(bytes,{filter:f=>{total+=f.originalSize;count++;if(total>MAX_UNPACKED||count>MAX_ENTRIES)throw new DomainError('备份展开后超出大小或条目限制。');if(f.name.includes('..')||f.name.startsWith('/')||f.name.includes('\\'))throw new DomainError('备份包含不合法路径。');return true;}});}catch(e){if(e instanceof DomainError)throw e;throw new DomainError('无法读取备份 ZIP。');}
     if(!files['manifest.json']||!files['project.json'])throw new DomainError('缺少备份清单或项目数据。');
     const rawManifest=JSON.parse(strFromU8(files['manifest.json']));if(rawManifest?.format!=='course-second-brain'||rawManifest?.schemaVersion!==1)throw new DomainError('备份格式或版本不兼容，当前项目未改变。');
     const manifest=z.object({format:z.literal('course-second-brain'),schemaVersion:z.literal(1),projectId:z.string(),revision:z.number(),files:z.record(z.string())}).parse(rawManifest);

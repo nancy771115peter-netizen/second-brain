@@ -9,7 +9,7 @@ if(!values.repository)throw new Error('请用 --repository 指定已有备份 Gi
 const repository=path.resolve(values.repository);
 function git(args:string[]){const result=spawnSync('git',['-C',repository,...args],{encoding:'utf8',env:{...process.env,GIT_TERMINAL_PROMPT:'0'}});if(result.status!==0)throw new Error(result.stderr||result.stdout||'Git 操作失败');return result.stdout.trim();}
 git(['rev-parse','--show-toplevel']);
-const response=await fetch(`${values.url}/api/backup`);if(!response.ok)throw new Error('请先启动本机工作台，再进行一致快照备份。');
+const response=await fetch(`${values.url}/api/backup`);if(!response.ok){const detail=await response.json().catch(()=>({}));throw new Error(detail.error??'请先启动本机工作台，再进行一致快照备份。');}
 const archive=new Uint8Array(await response.arrayBuffer()),files=unzipSync(archive),manifest=JSON.parse(strFromU8(files['manifest.json']));
 if(manifest.format!=='course-second-brain'||!/^[\w-]+$/.test(manifest.projectId))throw new Error('备份身份不合法。');
 const relative=path.join('second-brain-backups',manifest.projectId),base=path.join(repository,relative),latest=path.join(base,'latest');await mkdir(latest,{recursive:true});

@@ -67,3 +67,5 @@ Remaining acceptance: native snapshot note conversion recheck; actual attachment
 - Final default workspace opened on 4317 with production CSP, five clean knowledge examples, readable fitted viewport, native kernel formula and confirmed saved state. No browser console errors.
 - Local initial ZIP revision 12 restored successfully into a new directory; all native bytes, metadata, boards, relations and root identity match. Tracked report: verification/initial-workspace.json.
 - Full acceptance evidence now lives in ACCEPTANCE.md, verification/, RESOURCES.md, and DEPENDENCIES.md. Historical notes above preserve the implementation trail and are not outstanding tasks.
+
+- Final archive guard uses shared backup/restore byte and entry limits; oversized data cannot produce a misleading successful ZIP. UI and Git script surface the directory-copy instruction. Type check, 27 tests and production build pass. Runtime loader moved to production dependencies without changing its version; notices now cover 341 installed production packages.
