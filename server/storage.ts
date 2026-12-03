@@ -1,4 +1,4 @@
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, writeFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import writeFileAtomic from 'write-file-atomic';
@@ -42,7 +42,9 @@ export class ProjectStore {
   async blobIds(){return readdir(path.join(this.directory,'assets'));}
   async backup(){return this.serial(async()=>{
     const p=await this.read();const files:Record<string,Uint8Array>={'project.json':strToU8(JSON.stringify(p,null,2))};
-    for(const id of await this.blobIds())files[`assets/${safeId(id)}`]=await this.getBlob(id);
+    const assetIds=await this.blobIds();if(assetIds.length+Object.keys(p.nodes).length+3>MAX_ENTRIES)throw new DomainError('数据超过 ZIP 备份上限，请先停止服务，再复制整个数据目录备份。');
+    let rawSize=files['project.json'].length;for(const id of assetIds){rawSize+=(await stat(path.join(this.directory,'assets',safeId(id)))).size;if(rawSize>MAX_UNPACKED)throw new DomainError('数据超过 ZIP 备份上限，请先停止服务，再复制整个数据目录备份。');}
+    for(const id of assetIds)files[`assets/${safeId(id)}`]=await this.getBlob(id);
     for(const n of Object.values(p.nodes))files[`readable/${safeId(n.id)}.md`]=strToU8(`# ${n.title}\n\n${n.summary}\n\n${readableBody(p.docs[n.docId])}\n\n---\n知识 ID：${n.id}\n原生正文：${n.docId}\n${n.deletedAt?'状态：回收站\n':''}正文与画布的完整可恢复状态保存在 project.json 的 docs 字段。\n`);
     files['readable/relations.json']=strToU8(JSON.stringify(p.relations,null,2));
     files['manifest.json']=strToU8(JSON.stringify({format:'course-second-brain',schemaVersion:1,projectId:p.id,revision:p.revision,files:Object.fromEntries(Object.entries(files).map(([k,v])=>[k,hash(v)]))},null,2));
