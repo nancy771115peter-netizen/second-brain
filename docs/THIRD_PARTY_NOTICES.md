@@ -42,6 +42,7 @@ BlockSuite packages are MPL-2.0. Source: https://github.com/toeverything/blocksu
 | @emotion/hash | 0.8.0 | MIT | [upstream](https://github.com/emotion-js/emotion/tree/master/packages/hash) |
 | @emotion/hash | 0.9.2 | MIT | [upstream](https://github.com/emotion-js/emotion/tree/main/packages/hash) |
 | @emotion/unitless | 0.7.5 | MIT | [upstream](https://github.com/emotion-js/emotion/tree/master/packages/unitless) |
+| @esbuild/win32-x64 | 0.28.2 | MIT | [upstream](https://github.com/evanw/esbuild) |
 | @floating-ui/core | 1.8.0 | MIT | [upstream](https://github.com/floating-ui/floating-ui) |
 | @floating-ui/dom | 1.8.0 | MIT | [upstream](https://github.com/floating-ui/floating-ui) |
 | @floating-ui/utils | 0.2.12 | MIT | [upstream](https://github.com/floating-ui/floating-ui) |
@@ -167,6 +168,7 @@ BlockSuite packages are MPL-2.0. Source: https://github.com/toeverything/blocksu
 | es-define-property | 1.0.1 | MIT | [upstream](https://github.com/ljharb/es-define-property) |
 | es-errors | 1.3.0 | MIT | [upstream](https://github.com/ljharb/es-errors) |
 | es-object-atoms | 1.1.2 | MIT | [upstream](https://github.com/ljharb/es-object-atoms) |
+| esbuild | 0.28.2 | MIT | [upstream](https://github.com/evanw/esbuild) |
 | escape-html | 1.0.3 | MIT | [upstream](component/escape-html) |
 | escape-string-regexp | 5.0.0 | MIT | [upstream](sindresorhus/escape-string-regexp) |
 | etag | 1.8.1 | MIT | [upstream](jshttp/etag) |
@@ -321,6 +323,7 @@ BlockSuite packages are MPL-2.0. Source: https://github.com/toeverything/blocksu
 | trim-lines | 3.0.1 | MIT | [upstream](wooorm/trim-lines) |
 | trough | 2.2.0 | MIT | [upstream](wooorm/trough) |
 | tslib | 1.14.1 | 0BSD | [upstream](https://github.com/Microsoft/tslib) |
+| tsx | 4.23.15 | MIT | [upstream](privatenumber/tsx) |
 | type-is | 2.1.0 | MIT | [upstream](jshttp/type-is) |
 | uint8array-extras | 1.6.0 | MIT | [upstream](sindresorhus/uint8array-extras) |
 | unified | 11.0.5 | MIT | [upstream](unifiedjs/unified) |

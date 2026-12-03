@@ -4,7 +4,7 @@ const lock=JSON.parse(await readFile('package-lock.json','utf8'));
 const entries=[] as {name:string,version:string,license:string,source:string,text?:string}[];
 for(const [location,value] of Object.entries(lock.packages) as [string,any][]){
  if(!location||value.dev||!location.includes('node_modules/'))continue;
- const pkg=JSON.parse(await readFile(path.join(location,'package.json'),'utf8'));
+ let pkg:any;try{pkg=JSON.parse(await readFile(path.join(location,'package.json'),'utf8'));}catch(e:any){if(e.code==='ENOENT'&&value.optional)continue;throw e;}
  const repository=typeof pkg.repository==='string'?pkg.repository:pkg.repository?.url;
  const source=repository?.replace(/^git\+/,'').replace(/\.git$/,'')??`https://www.npmjs.com/package/${pkg.name}/v/${pkg.version}`;
  const licenseFiles=(await readdir(location)).filter(f=>/^(licen[cs]e|notice|copying)(\.|$)/i.test(f));
