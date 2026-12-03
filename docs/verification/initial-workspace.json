@@ -1,0 +1,56 @@
+{
+  "archive": "C:\\Users\\LENOVO\\Documents\\ChatGPT\\第二大脑\\backups\\知序初始工作区-r12.zip",
+  "archiveSha256": "96a01c9d5d9026d88ee52fe2ebbf424180d85e7b55d7266890b19df96b363e9a",
+  "destination": "C:\\Users\\LENOVO\\Documents\\ChatGPT\\第二大脑\\test-results\\initial-workspace-recovery",
+  "projectId": "7dda4bd8-b1fc-4911-8718-ff0730e0a85b",
+  "sourceRevision": 12,
+  "knowledgeCount": 5,
+  "relationCount": 4,
+  "boardCount": 2,
+  "candidateCount": 0,
+  "assetCount": 0,
+  "native": [
+    {
+      "id": "knowledge-linear-map",
+      "blocks": 6
+    },
+    {
+      "id": "__collection",
+      "blocks": 0
+    },
+    {
+      "id": "knowledge-subspace",
+      "blocks": 6
+    },
+    {
+      "id": "knowledge-kernel",
+      "blocks": 7
+    },
+    {
+      "id": "knowledge-image",
+      "blocks": 6
+    },
+    {
+      "id": "knowledge-rank-nullity",
+      "blocks": 6
+    },
+    {
+      "id": "board-chapter",
+      "blocks": 17
+    },
+    {
+      "id": "board-topic",
+      "blocks": 8
+    }
+  ],
+  "verified": [
+    "stable IDs",
+    "all native bytes",
+    "board references, edges and viewport",
+    "knowledge metadata and relations",
+    "attachments",
+    "candidate and review records",
+    "audit history",
+    "disk reload"
+  ]
+}

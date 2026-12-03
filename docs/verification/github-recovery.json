@@ -1,0 +1,64 @@
+{
+  "archive": "C:\\Users\\LENOVO\\Documents\\ChatGPT\\第二大脑\\test-results\\github-retrieved.zip",
+  "archiveSha256": "0dd7b88b17774b77266d931fad0848bf0c09157c15609d826356163f7c3d4a4f",
+  "destination": "C:\\Users\\LENOVO\\Documents\\ChatGPT\\第二大脑\\test-results\\github-recovery",
+  "projectId": "7dda4bd8-b1fc-4911-8718-ff0730e0a85b",
+  "sourceRevision": 49,
+  "knowledgeCount": 7,
+  "relationCount": 6,
+  "boardCount": 2,
+  "candidateCount": 4,
+  "assetCount": 1,
+  "native": [
+    {
+      "id": "knowledge-linear-map",
+      "blocks": 6
+    },
+    {
+      "id": "__collection",
+      "blocks": 0
+    },
+    {
+      "id": "knowledge-subspace",
+      "blocks": 6
+    },
+    {
+      "id": "knowledge-kernel",
+      "blocks": 7
+    },
+    {
+      "id": "knowledge-image",
+      "blocks": 6
+    },
+    {
+      "id": "knowledge-rank-nullity",
+      "blocks": 6
+    },
+    {
+      "id": "board-chapter",
+      "blocks": 20
+    },
+    {
+      "id": "board-topic",
+      "blocks": 17
+    },
+    {
+      "id": "knowledge-a892853f-109a-41d0-a5f4-27b0ce9076ba",
+      "blocks": 6
+    },
+    {
+      "id": "knowledge-bf62b252-bc6e-4dbd-ab1c-5f5cc54d1411",
+      "blocks": 6
+    }
+  ],
+  "verified": [
+    "stable IDs",
+    "all native bytes",
+    "board references, edges and viewport",
+    "knowledge metadata and relations",
+    "attachments",
+    "candidate and review records",
+    "audit history",
+    "disk reload"
+  ]
+}
