@@ -26,7 +26,7 @@ Three dirty document kinds and domain commands share one submission coordinator 
 
 Presets and effects are registered without modifying third-party source. Class names are preserved in production because the upstream DI provider identifies constructors by name. Course notes use the same editor as shared knowledge. Note conversion uses upstream Job snapshots, retaining all content blocks rather than reconstructing a truncated text summary. Native attachment upload supplies a UUID to avoid upstream whole-file client hashing; bytes use the same streamed immutable disk path.
 
-Semantic relation removal deletes mapped native connectors in the same transaction. Map cards synchronize shared names/summaries lazily when open. Course package dependency scanning handles native images/attachments and rejects unresolved strong document embeddings. Combined field/document choices are validated before committing, including folder ownership, document ownership and native card/connector mappings.
+Semantic relation edits and removal update mapped native connectors in the same transaction, including unopened maps. Card removal reuses the native surface connector lookup, retains shared knowledge, and removes only affected map mappings. Map cards synchronize shared names/summaries lazily when open. Course package dependency scanning handles native images/attachments and rejects unresolved strong document embeddings. Combined field/document choices are validated before committing, including folder ownership, document ownership and native card/connector mappings.
 
 ## Export/recovery boundary
 

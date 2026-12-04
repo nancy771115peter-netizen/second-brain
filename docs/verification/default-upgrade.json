@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-04T14:47:28.640Z",
+  "legacyProjectId": "7dda4bd8-b1fc-4911-8718-ff0730e0a85b",
+  "legacyRevision": 16,
+  "rollback": {
+    "hash": "6DD344587B1DBBC6C2A1606F56479B69FE58188D89CAF00BCE1CD5B1743FB786",
+    "backup": "C:\\Users\\LENOVO\\Documents\\ChatGPT\\第二大脑\\backups\\legacy-before-v2-20261204-224644"
+  },
+  "productionDirectory": "C:\\Users\\LENOVO\\Documents\\ChatGPT\\第二大脑\\data",
+  "courses": 1,
+  "knowledge": 5,
+  "maps": 2,
+  "nativeDocuments": 7,
+  "legacyFieldsAndNativeBytesExact": true,
+  "restoreTarget": "C:\\Users\\LENOVO\\Documents\\ChatGPT\\第二大脑\\test-results\\default-release-recovery-1796395648514",
+  "fullRestoreExact": true,
+  "archives": {
+    "full": {
+      "filename": "C:\\Users\\LENOVO\\Documents\\ChatGPT\\第二大脑\\backups\\release-v0.2.0-1796395648082\\full.zip",
+      "size": 164428,
+      "hash": "aa9c35f88477d66cf307268c7158b067533d6300cc20c34a91dbb9f9a210b486",
+      "job": "c286af72-f237-4873-9b37-4e036f611db6"
+    },
+    "git": {
+      "filename": "C:\\Users\\LENOVO\\Documents\\ChatGPT\\第二大脑\\backups\\release-v0.2.0-1796395648082\\git.zip",
+      "size": 37014,
+      "hash": "7c02d6b539278ef6ef28b7c81114cb39cc485f5b566d700b68d4b12f5bcce7ca",
+      "job": "23f6b29e-68a8-477f-a20e-508850c8dedc"
+    }
+  }
+}

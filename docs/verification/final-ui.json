@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-04T14:40:47.092Z",
+  "sourceRevision": 81,
+  "chapterCreateDeletePromoteRenameMove": true,
+  "mapId": "3d4059a7-b652-43f0-8785-3ceac6562202",
+  "relationId": "775d8fd5-c079-4d0a-95f3-d69097c8d2af",
+  "mappedConnector": {
+    "id": "h5n2x2zeS6",
+    "label": "对比",
+    "rearEndpoint": "None"
+  },
+  "mapRemoval": {
+    "cardsAfterRemoval": 1,
+    "knowledgeKept": true,
+    "restoredCards": 2
+  },
+  "globalKnowledgeRecovery": true,
+  "memberRemovalAndRecovery": true,
+  "multiAnalysis": {
+    "nodes": 2,
+    "resourcesAndNativeManifests": true
+  },
+  "checkedAt": "2026-12-04T14:42:00.863Z",
+  "relationDeletion": {
+    "formalRelations": 0,
+    "mappedEdges": 0,
+    "nativeConnectors": 0
+  },
+  "deletedCourseNavigation": "高等代数",
+  "courseRestored": true
+}

@@ -1,0 +1,429 @@
+{
+  "at": "2026-12-04T14:46:47.848Z",
+  "count": 30,
+  "p95Ms": 144.39999997615814,
+  "maxMs": 146.1449999809265,
+  "method": "Actual UI single-key edits in all-knowledge scope after immutable entity-map fix, debounce end to confirmed durable ACK",
+  "records": [
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 135.93000000715256,
+      "at": "2026-12-04T14:43:27.732Z",
+      "server": {
+        "rss": 126312448,
+        "heapTotal": 82350080,
+        "heapUsed": 49276128,
+        "external": 6215085,
+        "arrayBuffers": 3421184
+      },
+      "documentReads": 14
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 125.06999999284744,
+      "at": "2026-12-04T14:43:28.637Z",
+      "server": {
+        "rss": 121925632,
+        "heapTotal": 59625472,
+        "heapUsed": 17594632,
+        "external": 6206893,
+        "arrayBuffers": 3412992
+      },
+      "documentReads": 15
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 124.38499999046326,
+      "at": "2026-12-04T14:43:30.021Z",
+      "server": {
+        "rss": 122183680,
+        "heapTotal": 59887616,
+        "heapUsed": 17589928,
+        "external": 6206893,
+        "arrayBuffers": 3412992
+      },
+      "documentReads": 16
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 120.11500000953674,
+      "at": "2026-12-04T14:43:30.914Z",
+      "server": {
+        "rss": 129994752,
+        "heapTotal": 67358720,
+        "heapUsed": 42948224,
+        "external": 6220586,
+        "arrayBuffers": 3426685
+      },
+      "documentReads": 17
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 116.07499998807907,
+      "at": "2026-12-04T14:43:31.764Z",
+      "server": {
+        "rss": 123052032,
+        "heapTotal": 61198336,
+        "heapUsed": 17637608,
+        "external": 6206893,
+        "arrayBuffers": 3412992
+      },
+      "documentReads": 18
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 125.2950000166893,
+      "at": "2026-12-04T14:43:32.628Z",
+      "server": {
+        "rss": 131014656,
+        "heapTotal": 67883008,
+        "heapUsed": 43014160,
+        "external": 6220589,
+        "arrayBuffers": 3426688
+      },
+      "documentReads": 19
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 116.4549999833107,
+      "at": "2026-12-04T14:43:33.475Z",
+      "server": {
+        "rss": 123367424,
+        "heapTotal": 62246912,
+        "heapUsed": 17686120,
+        "external": 6206892,
+        "arrayBuffers": 3412991
+      },
+      "documentReads": 20
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 128.91999995708466,
+      "at": "2026-12-04T14:43:34.340Z",
+      "server": {
+        "rss": 131219456,
+        "heapTotal": 68931584,
+        "heapUsed": 43002312,
+        "external": 6220594,
+        "arrayBuffers": 3426693
+      },
+      "documentReads": 21
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 144.39999997615814,
+      "at": "2026-12-04T14:43:35.273Z",
+      "server": {
+        "rss": 135233536,
+        "heapTotal": 84439040,
+        "heapUsed": 57521568,
+        "external": 6228788,
+        "arrayBuffers": 3434887
+      },
+      "documentReads": 22
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 116.0450000166893,
+      "at": "2026-12-04T14:43:36.164Z",
+      "server": {
+        "rss": 146132992,
+        "heapTotal": 98013184,
+        "heapUsed": 68246088,
+        "external": 6236981,
+        "arrayBuffers": 3443080
+      },
+      "documentReads": 23
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 146.1449999809265,
+      "at": "2026-12-04T14:45:51.815Z",
+      "server": {
+        "rss": 76402688,
+        "heapTotal": 56946688,
+        "heapUsed": 40377888,
+        "external": 6212420,
+        "arrayBuffers": 3418519
+      },
+      "documentReads": 24
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 124.93999999761581,
+      "at": "2026-12-04T14:45:52.681Z",
+      "server": {
+        "rss": 112033792,
+        "heapTotal": 56741888,
+        "heapUsed": 17682904,
+        "external": 6207458,
+        "arrayBuffers": 3413557
+      },
+      "documentReads": 25
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 118.37999999523163,
+      "at": "2026-12-04T14:45:53.579Z",
+      "server": {
+        "rss": 122351616,
+        "heapTotal": 67096576,
+        "heapUsed": 43027856,
+        "external": 6221195,
+        "arrayBuffers": 3427294
+      },
+      "documentReads": 26
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 116.13499999046326,
+      "at": "2026-12-04T14:45:54.479Z",
+      "server": {
+        "rss": 126013440,
+        "heapTotal": 83931136,
+        "heapUsed": 56759720,
+        "external": 6229389,
+        "arrayBuffers": 3435488
+      },
+      "documentReads": 27
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 113.21499997377396,
+      "at": "2026-12-04T14:45:55.376Z",
+      "server": {
+        "rss": 139345920,
+        "heapTotal": 98537472,
+        "heapUsed": 68096792,
+        "external": 6237583,
+        "arrayBuffers": 3443682
+      },
+      "documentReads": 28
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 135.33999997377396,
+      "at": "2026-12-04T14:45:56.286Z",
+      "server": {
+        "rss": 144752640,
+        "heapTotal": 60936192,
+        "heapUsed": 17775728,
+        "external": 6206893,
+        "arrayBuffers": 3412992
+      },
+      "documentReads": 29
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 116.22499996423721,
+      "at": "2026-12-04T14:45:57.183Z",
+      "server": {
+        "rss": 152494080,
+        "heapTotal": 67620864,
+        "heapUsed": 43038896,
+        "external": 6220638,
+        "arrayBuffers": 3426737
+      },
+      "documentReads": 30
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 120.64499998092651,
+      "at": "2026-12-04T14:45:58.076Z",
+      "server": {
+        "rss": 157696000,
+        "heapTotal": 83668992,
+        "heapUsed": 56876832,
+        "external": 6228832,
+        "arrayBuffers": 3434931
+      },
+      "documentReads": 31
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 107.94499999284744,
+      "at": "2026-12-04T14:45:58.935Z",
+      "server": {
+        "rss": 146567168,
+        "heapTotal": 62246912,
+        "heapUsed": 17775584,
+        "external": 6206893,
+        "arrayBuffers": 3412992
+      },
+      "documentReads": 32
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 118.77499997615814,
+      "at": "2026-12-04T14:45:59.832Z",
+      "server": {
+        "rss": 154341376,
+        "heapTotal": 68931584,
+        "heapUsed": 43045744,
+        "external": 6220644,
+        "arrayBuffers": 3426743
+      },
+      "documentReads": 33
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 114.75999999046326,
+      "at": "2026-12-04T14:46:05.215Z",
+      "server": {
+        "rss": 146665472,
+        "heapTotal": 62246912,
+        "heapUsed": 17784544,
+        "external": 6206893,
+        "arrayBuffers": 3412992
+      },
+      "documentReads": 34
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 116.06999999284744,
+      "at": "2026-12-04T14:46:06.073Z",
+      "server": {
+        "rss": 146718720,
+        "heapTotal": 60674048,
+        "heapUsed": 17797648,
+        "external": 6206893,
+        "arrayBuffers": 3412992
+      },
+      "documentReads": 35
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 118.00999999046326,
+      "at": "2026-12-04T14:46:06.975Z",
+      "server": {
+        "rss": 146731008,
+        "heapTotal": 60674048,
+        "heapUsed": 17809160,
+        "external": 6206893,
+        "arrayBuffers": 3412992
+      },
+      "documentReads": 36
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 129.3149999976158,
+      "at": "2026-12-04T14:46:07.874Z",
+      "server": {
+        "rss": 146780160,
+        "heapTotal": 60674048,
+        "heapUsed": 17820464,
+        "external": 6206892,
+        "arrayBuffers": 3412991
+      },
+      "documentReads": 37
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 116.96000003814697,
+      "at": "2026-12-04T14:46:08.778Z",
+      "server": {
+        "rss": 154517504,
+        "heapTotal": 67358720,
+        "heapUsed": 43040968,
+        "external": 6220654,
+        "arrayBuffers": 3426753
+      },
+      "documentReads": 38
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 116.31500005722046,
+      "at": "2026-12-04T14:46:09.661Z",
+      "server": {
+        "rss": 146808832,
+        "heapTotal": 61460480,
+        "heapUsed": 17804928,
+        "external": 6206893,
+        "arrayBuffers": 3412992
+      },
+      "documentReads": 39
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 144.25999999046326,
+      "at": "2026-12-04T14:46:10.573Z",
+      "server": {
+        "rss": 154619904,
+        "heapTotal": 68145152,
+        "heapUsed": 43109024,
+        "external": 6220658,
+        "arrayBuffers": 3426757
+      },
+      "documentReads": 40
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 113.54499995708466,
+      "at": "2026-12-04T14:46:11.459Z",
+      "server": {
+        "rss": 146915328,
+        "heapTotal": 61722624,
+        "heapUsed": 17801016,
+        "external": 6206893,
+        "arrayBuffers": 3412992
+      },
+      "documentReads": 41
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 122.06000000238419,
+      "at": "2026-12-04T14:46:12.356Z",
+      "server": {
+        "rss": 154677248,
+        "heapTotal": 68407296,
+        "heapUsed": 43055880,
+        "external": 6220662,
+        "arrayBuffers": 3426761
+      },
+      "documentReads": 42
+    },
+    {
+      "runId": "browser-final-save",
+      "name": "durable-commit",
+      "ms": 113.5900000333786,
+      "at": "2026-12-04T14:46:13.234Z",
+      "server": {
+        "rss": 146960384,
+        "heapTotal": 62246912,
+        "heapUsed": 17801848,
+        "external": 6206892,
+        "arrayBuffers": 3412991
+      },
+      "documentReads": 43
+    }
+  ]
+}

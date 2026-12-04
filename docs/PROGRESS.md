@@ -1,139 +1,49 @@
-# Implementation progress
+# 第二大脑通用版进度
 
-## Multi-course implementation — active, 2026-12-04
+2026-12-04，Asia/Shanghai。范围为 [ACCEPTED_PLAN.md](ACCEPTED_PLAN.md)。用户已接受完整计划并要求持续完成，无需再次访谈。阶段0—6实现、功能与容量验收已完成；正在归档最终源码发布回执，完成回执后关闭Pages与目标。
 
-The user accepted the entire multi-course plan on 2026-12-04 and subsequently set the active goal to continue until the full plan is complete. `ACCEPTED_PLAN.md` now holds the accepted general-version plan; the pilot plan is preserved as `PILOT_ACCEPTED_PLAN.md`. Pages plan `page_e114e2a184c0819188530072be6fa2d9` was read at sequence 13, with no comments, and its status changed from draft to open. No requirements interview is needed.
+正式入口 http://127.0.0.1:4317 ，正式数据目录 `data/` 已安全升级，保留原有1课程、5知识、2地图、7原生文档。新目录依然空白首启。全部破坏、故障、并发与恢复测试均使用隔离目录，没有清除用户浏览器或真实知识。
 
-Current code is an **unreleased v0.2.0 implementation**, not a completed acceptance claim. The worktree contains substantial uncommitted implementation. The default user's `data/` has not been migrated or used for destructive/recovery tests. Old pilot evidence below remains historical.
+## 实现与检查
 
-Implemented paths:
+已完成课程/两层目录生命周期、共享正文与独立课程笔记、地图和语义关系、资料、范围检索、统一SQLite耐久保存、旧库迁移、500MB流式附件、完整/课程/Git一致快照、逐字段/文档选择、来源身份与旧窗口保护、ChatGPT候选人工审核。复用BlockSuite/Yjs、Ant Design/虚拟列表、SQLite/better-sqlite3、yazl/yauzl；未复制完整Nodum/AFFiNE。受限原生集合池最多4篇，正文按需读取。
 
-- SQLite `better-sqlite3` 13.2.0, WAL + synchronous FULL; stable per-document snapshots, revisions, generations, history, epoch guards and atomic transactions. Legacy JSON and ZIP migration run through validated isolated paths.
-- Multi-course empty startup, courses/folders/members, shared knowledge, independent native course notes, archive/trash/restore, scoped incremental text indexing, mature virtual list/pagination, map/detail UI.
-- Bounded native editor pool, streamed 500 MB attachments and SHA-256, yazl 3.3.1/yauzl 3.4.0 ZIP64, consistent SQLite snapshots, complete/course/git exports, preflight, per-field and per-document choices, precise replacement instead of CRDT merge, repeat-package guard and stale-session rejection.
-- Source-bound ChatGPT batches and manual candidate review. Dedicated attachment-free Git export with stable per-entity/native files; reconstruction script and missing-attachment report, plus attachment-only refill path.
+最后修复包括：提交响应使用不可变实体容器，改名立即更新导航；正式关系修改/删除同步未打开地图原生连线；移除卡片清理对应连线但保留知识；目录删除后选择父目录；所有候选种类核对笔记/成员基线；课程分析支持最多100条知识并含资源清单；同一完整检查点可再次恢复；历史主键保留分叉同修订不同哈希版本。便签转换使用上游Job快照，保留完整内容与位置。
 
-Actual evidence so far:
+2026-12-04 22:48：类型检查、**57测试/12文件**和生产构建通过。覆盖SQLite磁盘满回滚、三类文档原子保存、写入中新增编辑、失效租约、迁移/旧ZIP、来源身份、精确版本选择、组合引用、暂存篡改、候选范围、Git推送/克隆/重建及附件补齐。后续仅新增验收脚本和交付文档，源码发布前再检查这些脚本类型。
 
-- Latest type check and production build passed. Latest automated test run: **56 tests across 12 files**, including SQLite-full rollback, legacy JSON/ZIP, origin guards, exact native replacement, course isolation, stale writers, source-bound candidates, local Git push/clone/rebuild and attachment refill. Later changes require final reruns.
-- `verification/stage0-native.json`: browser test with 24,180 registered docs; opening one fetched one body; shared identity, independent course note, math, image, brush, undo/redo and release verified. Stage0 test pool releases all idle docs; production now retains up to four for bounded reuse.
-- `verification/stage0-scale.json`: 500,000,000-byte real HTTP roundtrip; 500 MB + 1 byte rejected; 4,500,002,825-byte ZIP64 written/extracted, all nine independent high-entropy asset hashes checked; peak process RSS ~656 MiB.
-- `verification/general-scale.json`: 60 courses, 12,000 knowledge docs, 24,000 memberships, 12,000 nonempty course-note docs, 180 maps, 24,180 native docs and 26 distinct 500 MB assets (13,000,000,000 bytes). Full archive 13,732,861,259 bytes restored into an independent directory; entity structures, all native hashes and asset hashes matched. Server 30-sample p95: bootstrap 88 ms, search 331 ms, commit 204 ms, course metadata selection 7 ms, one-doc read 0.43 ms. These are **server measurements**, not browser end-to-end p95. The recorded verification-only pass reused the already completed full archive/recovery; initial full preflight/restore took roughly 446 s.
-- `verification/large-course.json`: actual 5,006,317,481-byte single-course package imported; exactly one course, 400 nodes/members, 200 course notes, three maps, 5,000,000,000 attachment bytes; hashes checked.
-- `verification/github-v2-recovery.json`: real GitHub commit `0e0d9b1c4542ba5d64785ca8b52dab0e87392ad5` on existing private `nancy771115peter-netizen/ai-projects` branch `codex/second-brain-backup`. 48 version files fetched through the connected GitHub API, contents compared, rebuilt and restored independently; two courses, one shared knowledge, two notes, one map/four native docs match. Two 500 MB attachments correctly reported missing. This commit contains **test version data**, not the final v0.2 source release.
-- Browser 4321: actual creation of two courses, shared “向量空间”, different course notes, map/card, 500 MB materials upload and 500 MB native attachment block insertion. Stock native slash-menu file picker was intercepted by automation (`showOpenFilePicker` AbortError); the integration's actual “插入正文附件” upload and native block path succeeded.
-- Browser 4323: fresh origin from actual GitHub recovery rendered the recovered course note and persistent missing-two-attachments warning.
-- `start.ps1` / `stop.ps1` passed isolated 4330 blank-directory lifecycle. Start now detects stale UI builds and rejects an old pilot service on the same port.
+## 固定工作负载与实际证据
 
-Latest continuation evidence (2026-12-04, 21:15 Asia/Shanghai):
+Windows11、i7-14650HX、约16GB内存、Node22.23.2。原始样本和方法在 `verification/`；不混用服务器与浏览器计时。
 
-- Browser performance bottleneck was unnecessary whole-library/reference-option rebuilding on every render. Memoized stable navigation/list data and build reference options only while that dialog is open; fixed detail click/URL consistency. `verification/browser-v2.json` retains raw same-loopback records and measurements. Final 30-sample course p95 69 ms; 30 alternating detail p95 127 ms; 31 typical 200-card map p95 236 ms; global search p95 561 ms (65 result samples, including debounce and later reindex refreshes); 30 actual single-key native saves p95 140 ms after debounce. New-document navigation 707 ms, assets may use browser cache; no user cache was cleared. Pressure map rendered all 1000 cards without page errors: 3.223 s first open, 5.179 s first normalization save, separately reported.
-- Memory records use Chromium `measureUserAgentSpecificMemory` plus pre-GC JS heap and simultaneous service RSS. Conservative sampled sum ordinary/pressure ~1.14 GB, archive ~0.44 GB; this is a page-memory estimate, not full OS renderer/GPU RSS. Explicit verification-only endpoint/5s samples are disabled for normal launches.
-- Latest full archive **13,747,556,962 bytes** completed from the production UI. During archive, actual 200-card map remained usable; returning to backup page and full page reload retained the job/download. Export phases and cancellation now cover preparation/hash/write, and cancelled temporary directories are removed.
-- `verification/final-large-restore.json`: the newly generated archive restored to a new independent directory in 283.8 s; **60 courses, 12000 knowledge, 24000 members, 180 maps, all 24180 native hashes, 86 history versions, 150 audit events and all 13,000,000,000 attachment bytes/hashes** checked. Restore process peak RSS ~735 MB. Fresh origin 4324 is being verified; not yet claimed.
-- Native save outage UI: stopped 4322, edited at revision85, saw unsaved warning and retained text; restarted same directory, retry saved revision86. Two real browser windows independently edited the same body at baseline86; second got conflict, compared and confirmed merge, revision88 retained `a` and `b` in both windows.
-- New UI 4321: free native note converted using upstream Job snapshots, **3287-character** paragraph and explicit tail retained beyond 3000-character summary, stable new knowledge563933a7-be5...; original map location retained. Archived course shared summary updated through active other course; delete/restore retained two map cards, converted knowledge and original independent note.
-- New AI UI: analysis included shared body and correct linear-algebra course note. Reject, defer, accept, stale-disabled adopt, wrong-project rejection and duplicate import (3 candidates remain) verified. Later `append_note` adopted into only linear-algebra note; higher-algebra note remained `高等代数课的抽象例子，独立保存。`.
-- Added consistency validation after import choices, including native map refs/connectors, folder/course/doc ownership; mixed choice failure rolls back and the same preview can be corrected. New identity guards; relation deletion removes unopened-map native connectors atomically. History PK now includes hash to retain divergent branch versions. Found/fixed busy-query full-restore bug with SQL `INSERT SELECT` rather than writing while iterating the same DB. Schema1 entry point becomes a version marker after successful migration (also for new v2 directories); exact old JSON retained in history.
-- Search now paginates unique knowledge and identifies note course; relation picker searches all knowledge instead of truncating before search, relationships can be edited. Footer always shows confirmed save status. Course-deletion route guard just fixed to avoid selecting a deleted course from an old map URL; needs final UI rerun.
-- Latest `npm run check`, **51 tests/11 files**, and build passed before last small route/guard edits; type check passed afterward. Tests include mixed map choice rollback/retry, preparation cancellation/retry, unique search paging, member collision, native connector deletion, divergent history, disk-full full recovery. Final reruns still needed.
-- README, RESOURCES and DEPENDENCIES rewritten for v2; accepted-plan stale authorization prose corrected. Fresh audit still 17 high from one Zod advisory propagated through the editor; no incompatible forced upgrade. Notices need final regeneration.
+| 验收 | 结果与证据 |
+| --- | --- |
+| 懒加载与原生能力 | `stage0-native.json`：24180文档目录，首次只读1篇，公式/图片/笔迹/撤销重做/共享身份/独立笔记通过，关闭后释放 |
+| 文件边界 | `stage0-scale.json`：500000000字节真实HTTP往返、+1字节拒绝；9个不同难压缩文件4.5GB ZIP64逐项哈希通过 |
+| 大库 | `general-scale.json`：60课程/12000唯一知识/24000成员/12000非空笔记/180地图/24180文档，26个不同500MB附件共13GB |
+| 浏览器普通路径 | `browser-v2.json`：30次课程切换p95 69ms，30次详情127ms，31次200卡片地图236ms，65次检索561ms含防抖；新文档导航707ms，资源可能命中缓存 |
+| 最后保存回归 | `final-save-performance.json`：不可变容器修复后，全部12000知识范围30次真实单键编辑，防抖结束至耐久确认p95 144ms、最大146ms |
+| 压力图 | 1000卡片全部显示且无页面错误；首次打开3.223秒、首次规范化保存5.179秒，单列压力结果 |
+| 课程交换 | `native-large-course.json`：5,506,706,537字节包独立恢复1课/400知识与成员/200笔记/3地图/603文档；2图片/1原生附件/1笔迹，笔记独占附件正确带入；5,500,000,070附件字节及所有身份/哈希一致，64秒、RSS226MB |
+| 完整恢复 | `final-large-restore.json`：13,747,553,209字节包，60课/12000知识/24000成员/180地图/24180文档、89历史、151审核事件及13,000,000,070附件字节全部核对；361秒、RSS685MB |
+| 新浏览器来源 | 最新恢复4327显示图片像素、公式、本课独占500MB原生附件，无页面错误；较早4324另验证合并正文和独立笔记，无旧缓存依赖 |
+| 完整日常流程 | `browser-flows-v2.json`与`final-ui.json`：共享/独立笔记、归档/回收恢复、目录创建改名移动删除上移、移出图/课程及全局回收恢复、关系及原生连线同步、2知识分析范围 |
+| 故障并发 | UI修订85停服务仍保留编辑，重启重试86；两个窗口基线86冲突，经比较确认至88保留a/b；课程导入后旧窗口被拒绝、草稿可下载、所选新正文不被覆盖 |
+| 课程与候选UI | 新增/比较/取消/保留本机名称概要+导入正文/重复保护；候选拒绝暂缓采用、错项目拒绝、去重、过期禁用，只追加所属课程笔记 |
 
-Current unfinished gates:
+页面内存采用Chromium页面估计与GC前堆取较大值，再加服务RSS；普通/压力保守采样约1.14GB，归档约0.44GB，**不是完整OS/GPU进程RSS**。冷导航可能使用资源缓存；千卡压力不套用普通地图预算。没有清除用户缓存或关闭系统网络，核心资源由本机提供。测量边界保持明确。
 
-1. Finish new UI course exchange/preflight/field-doc choice/cancel and stale-window replacement proof; domain/large-course tests already pass but UI flow must be current. Add focused AI note-baseline test if needed.
-2. Verify fresh origin4324 from latest full recovery. Finish remaining course/folder/member/native relation workflows and deleted-course navigation rerun. Pressure timings and page-memory estimation limits must stay explicit.
-3. Finish combined-import/dependency and coordinator audit; final source review. Validate new note conversion retry/provisional-owner path for reasonable failures; no custom editor core should be introduced.
-4. Rewrite HANDOFF/ACCEPTANCE, finish dependency/notices, update plan status only after full acceptance. No final v0.2 source commit or source release backup yet; remote0e0d9... is test version data only.
-5. Default user's `data/` still untouched. After all gates, safely backup/migrate default workspace, verify production startup, record final source/knowledge backups separately. Goal and Pages remain active/open until complete.
+## 正式数据与两类备份
 
-Latest additions after 21:15:
+`verification/default-upgrade.json`：先完整复制旧目录至 `backups/legacy-before-v2-20261204-224644/data/` 并校验原JSON SHA256，再升级。项目ID `7dda4bd8-b1fc-4911-8718-ff0730e0a85b`、旧字段和7份原生字节完全相符，旧JSON精确副本保留，根JSON改为版本保护标记。4317浏览器已核对原课程、正文公式、语义关系和地图，修订1确认保存、无页面错误，未写测试内容。
 
-- 56 tests / 12 files, type check and build passed. Import schema now validates document generations/size/identities, rechecks staged native/SQLite/history hashes and SQLite integrity. Changed staging after review is rejected without partial import.
-- Found/fixed memoization regression: commit responses mutated entity-map containers in place. `committedState` now publishes changed containers immutably; actual source UI rename immediately updated the knowledge list without reload. Added direct regression test.
-- UI course import is now fully exercised in isolated4325: initial new course, cancel atrevision1, compare three differences, retain local name/summary + incoming body, revision2; old window rejected and draft saved, selected new body survives reload. Root title is aligned only when name field is explicitly chosen; discarded body is never merged. Repeat full checkpoint restore is intentionally allowed; course dedup tracking resets on full replacement.
-- `verification/browser-flows-v2.json` asserts durable results of UI conversion, course/AI flows, mixed import and draft, fresh recovery. Source and target UI workspaces remain isolated.
-- Added real PNG to sharedbody and course note, a500MB attachment referenced only by course note, and copied verified native brush into scale map. Source production UI loaded image pixels and note attachment with no errors. Latest5,506,706,537-byte course archive restored independently:400nodes/members,200notes,3maps,603native hashes,5,500,000,070 attachment bytes,2images,1nativeattachment,1brush; peakRSS226MB,64seconds. `verification/native-large-course.json`.
-- Mixed native full archive13,747,553,209 bytes is currently being restored by session30648 into test-results/final-large-recovery-1796391576027; do not rerun blindly. Export metadata test-results/native-scale-archives.json.
-- All candidate acceptance kinds now check note and membership baseline, resources/relation deletion advance knowledge revision, relation targets must be inside export batch. Analysis exports source resources/native asset manifests and UI supports up to100 chosen course knowledge. New scope UI final rerun is pending; backend baseline tests pass.
-- Notices regenerated for347production packages. README/RESOURCES/DEPENDENCIES/ACCEPTANCE/HANDOFF updated; default data untouched and no final source release yet. Need save a source checkpoint before continued final gates.
+- 完整磁盘备份 `backups/release-v0.2.0-1796395648082/full.zip`，164428字节，SHA256 `aa9c35f88477d66cf307268c7158b067533d6300cc20c34a91dbb9f9a210b486`。独立恢复到 `test-results/default-release-recovery-1796395648514`，实体和原生字节完全相符。建议另复制外置盘；当前副本仍在同一电脑。
+- 正式知识版本在既有私有 `nancy771115peter-netizen/ai-projects` 分支 `codex/second-brain-backup`，提交 `65f244c70b0b9c674e7f911b991d50575e83ad5e`。35文件实际上传、取回逐字节比对、重建并独立恢复；1课/5知识/2地图/7文档相符。格式不含附件字节；当前正式库没有附件，缺失0。`verification/release-knowledge-backup.json`。
+- 含缺失附件的实际远程验证另见 `github-v2-recovery.json`：测试提交 `0e0d9b1c4542ba5d64785ca8b52dab0e87392ad5` 取回48文件，2课/1共享知识/2笔记/1地图/4文档相符，两个500MB附件明确缺失；匹配完整包补齐已由Git集成测试验证。
+- 源码检查点 `3344a76` 已保存；最终源码发布包正在单独归档，回执将写入 `verification/release-source-backup.json`。知识备份成功不代替源码备份成功。
 
-Useful isolated state (revalidate live handles before using):
+## 交付边界
 
-- `test-results/v2-browser`, service 4321; project `db435e62-13b3-48c6-a72d-3c3020798256`, node `e21e4f19-1ea2-49ad-9b26-ed295dd34881`, map `243e7fc4-64f7-402f-81c0-619fd4679fbe`.
-- `test-results/general-scale-1796361311313/source`, `/recovered` (4322) and `/course-import-1796362316802`. Source archive/recovery equality was checked before subsequent intentional browser edits/normalization in recovered.
-- `test-results/github-v2-retrieved`, `github-v2-retrieved.zip`, `github-v2-recovery` (4323), `github-v2-staging` local Git repo.
-- Stage0 native lab 4320; benchmark bytes at `test-results/scale-primitives-1796359798521/boundary-500MB.bin`.
-- IAB browser id 2, last observed tabs 2 (4321), 3 (4322), 4 (4323). CUA session variables may reset; use documented binding entry points. No browser storage was cleared.
+347项生产依赖许可清单已更新。npm audit有一个Zod基础告警传播的17 high、0 critical，未强制替换编辑器所需v3。主编辑器包约7.6MB/2MB gzip。单原生doc二进制15MB、附件500MB、归档128GiB/250000条目；无法闭合的同步嵌入阻止交换；不提供任意异源克隆重编号。详见 [DEPENDENCIES.md](DEPENDENCIES.md)。掌握度、复习、题库、OCR、多用户和在线服务为后续范围。
 
-Previous goal turn classification: **progress** (implemented authoritative code and acquired restoration/performance evidence that changes the next action). No external blocker is established; continue work.
-
-The full accepted plan is in ACCEPTED_PLAN.md. Implementation authorized on 2026-12-03. Goal: complete all stages, with maximal mature-resource reuse.
-
-## Current stage
-
-Stages 0-5 are implemented and verified for the accepted single-chapter local pilot. Current checks and limitations are in ACCEPTANCE.md and DEPENDENCIES.md. The default production workspace is running on 4317 with five clean examples. Final release snapshots and Git commits are being recorded.
-
-## Resources identified
-
-- Official BlockSuite quick-start offers prebuilt editor web components and framework starter examples: https://blocksuite.io/guide/quick-start
-- Published presets/blocks version 0.19.5 uses MPL-2.0; store must be aligned to 0.19.5 (the independently latest store is newer).
-- An empty existing Git repository is reused; working branch codex/second-brain.
-
-## Verification so far
-
-- `npm run check` passes.
-- `npm test`: 9 tests pass, including actual BlockSuite collection and seven native document snapshots restored from a disk backup into an independent directory, semantic constraints, suggestion isolation/idempotence/staleness, API origin guards and competing revision rejection.
-- `npm run build` passes. Presets 0.19.5 requires explicit `blocks/effects` registration and icons override 2.1.75; a newer compatible-range icon release removed a referenced export.
-- BlockSuite math block displays ker T in native browser accessibility tree.
-- Development HMR plus another live preview can produce expected optimistic revision conflicts. Production UI checks now use isolated `test-results/browser-data` on port 4318, separate from user data on 4317.
-
-## Earlier checklist (superseded by later evidence)
-
-Full UI workflows and independent-origin recovery, failure handling, complete readable export, Git backup/restore script, startup/stop docs, licensing/resource inventory, dependency risk assessment and completion audit.
-
-## Implementation verification update (2026-12-03 evening)
-
-- Type checking and 14 tests pass; production build passes. Added immutable attachment protection, complete manifest coverage checks and revision-conflict error codes.
-- Git script exercised with a real local bare remote: commit → push → clone → restore; original native documents and board identity match.
-- Production browser uses isolated `test-results/browser-data` on port 4318. Earlier Edge test data survived process/browser restart into fresh Chrome session; authoritative state came from disk.
-- Browser evidence: native page text edit/undo/redo/reload; shared knowledge in chapter/topic boards; semantic comparison/error-association creation; duplicate rejection followed immediately by a valid save; source URL + page-note saved; recycle/restore preserved both board references.
-- Browser evidence: native note creation and text, conversion preserving position, pen stroke, temporary connector and separate ordinary note. Formal relation count remains independently controlled.
-- Browser evidence: analysis material displays stable IDs/body/baseline and can be copied; imported four candidates, rejected one, deferred one, accepted one after confirmation, disabled stale acceptance; reimport preserved four entries and accepted/rejected status.
-- New upstream Job snapshot integration now preserves all converted-note blocks rather than a truncated summary; requires renewed browser check after build.
-- `start.ps1` and `stop.ps1` passed an isolated directory/port 4319 lifecycle, including correct directory identity check and shutdown acknowledgement. Scripts allow `-DataDirectory`, `-Port`, `-NoBrowser` (start).
-- Chrome extension file upload automation lacks file-URL permission. No browser permission settings changed; local attachment API tests pass, native-picker workflow still to verify.
-- Direct local Git HTTPS to GitHub failed earlier; connected GitHub API is available. Actual remote backup/retrieval still to complete. No remote change made yet.
-
-Remaining acceptance: native snapshot note conversion recheck; actual attachment UI and backup restore UI where tooling permits; save outage/retry/conflict browser flow; external-network-independent asset/runtime evidence; GitHub backup retrieved into clean disk directory and fresh browser origin; dependency advisory disposition; notices and final requirement audit.
-
-## Remote recovery and failure-flow evidence
-
-- GitHub private backup branch `codex/second-brain-backup`, commit `20f4aa9a0274183d8a02f5aafdc3f72757f9fe5b` in `nancy771115peter-netizen/ai-projects`. Only the new `second-brain-backups/<projectId>/` subtree added; default branch unchanged.
-- Actual uploaded ZIP fetched back through GitHub contents API with base64 (binary blob tool could not decode binary). Retrieved archive SHA-256 matches upload: `0dd7b88b17774b77266d931fad0848bf0c09157c15609d826356163f7c3d4a4f`.
-- `scripts/verify-backup.ts` restored fetched bytes into previously nonexistent `test-results/github-recovery`, checked all native bytes, IDs, nodes, boards/refs/edges/viewports, six relations, attachment bytes, four candidates/statuses, audit and disk reload. Report at `test-results/github-recovery-evidence.json`.
-- Fresh browser origin 4319 rendered restored seven-node chapter, semantic relations, attachment link, source note and native KaTeX formula. It did not use the original browser origin/cache.
-- New upstream Job conversion tested on another ordinary note; found native `EdgelessOnly` property hiding cloned body. Adapter now sets `DocAndEdgeless` and `hidden:false`; actual detail route rendered copied body after fix. Earlier isolated test node with old hidden property remains test-only.
-- Browser outage test: stopped 4318, edited body, observed unsaved warning and preserved text; restarted same directory, clicked retry, durable saved revision 56; no reload needed for recovery.
-- Browser conflict test: external API created another map at revision 57, current browser body edit rejected with conflict warning; merge/retry retained external map and local body, saved revision 58. Browser reload confirmed both outage and conflict text remained.
-- Stop script now waits for actual service termination instead of only shutdown acknowledgement, preventing an immediate restart from reusing an exiting process.
-
-## Final workflow checks
-
-- In-app browser file chooser succeeded without changing extension permissions. Actual UI selected and uploaded `attachment-proof.txt`, generated a complete ZIP download, selected that ZIP, confirmed restore, and saw knowledge plus the new attachment after reload. Downloaded attachment SHA-256 equals original (`6d0ddc5b101e1e3e3189221e4968b80ba833aebea3da2f5365ced9cc9938ffc6`).
-- UI removing kernel's chapter reference preserved the kernel knowledge and its topic reference; preview changed chapter action to “加入此图” and retained topic “移除引用”.
-- Native title edit synchronized course navigation and cards while knowledge URL remained `/knowledge/kernel`.
-- Long note paste created three native paragraphs with >3000 characters; conversion then full detail route `ad733f1d-b7d8-4046-8b25-21f3d87f4ab1` displayed the explicit tail after the summary limit. Original ordinary notes remained separate.
-- Production CSP now denies external scripts/connections/frames and loads assets from self/data/blob; browser page loaded with no console errors and metadata editing saved under that policy. This is a controlled external-origin isolation test; OS network adapters were not modified.
-- Conflict review now shows local vs disk name, summary, body and board changes. Unit cases check field/reference delta merge. Browser test changed title and body locally while the disk independently changed summary and body: dialog displayed all differences and “双方均改动”; confirmed merge retained local title, both native body edits and remote-only summary, saved revision 62.
-- `npm run check`, `npm test` (16 tests), and production build pass after these changes. Final source review, dependency disposition, default-workspace startup and final audit still underway.
-
-## Final delivery verification
-
-- Type check includes src/server/tests/scripts; 26 tests pass and production build passes.
-- Added explicit incompatible-version, archive-traversal and missing-native-body restore tests. Existing current project remains unchanged on rejection.
-- Final default workspace opened on 4317 with production CSP, five clean knowledge examples, readable fitted viewport, native kernel formula and confirmed saved state. No browser console errors.
-- Local initial ZIP revision 12 restored successfully into a new directory; all native bytes, metadata, boards, relations and root identity match. Tracked report: verification/initial-workspace.json.
-- Full acceptance evidence now lives in ACCEPTANCE.md, verification/, RESOURCES.md, and DEPENDENCIES.md. Historical notes above preserve the implementation trail and are not outstanding tasks.
-
-- Final archive guard uses shared backup/restore byte and entry limits; oversized data cannot produce a misleading successful ZIP. UI and Git script surface the directory-copy instruction. Type check, 27 tests and production build pass. Runtime loader moved to production dependencies without changing its version; notices now cover 341 installed production packages.
+此前逐步实施记录（含已解决待办）移至 [PROGRESS_HISTORY.md](PROGRESS_HISTORY.md)，不代表当前状态。

@@ -1,17 +1,17 @@
 {
-  "at": "2026-12-04T13:11:13.787Z",
-  "archive": "C:\\Users\\LENOVO\\Documents\\ChatGPT\\第二大脑\\test-results\\general-scale-1796361311313\\recovered\\history\\export-XRJR6U\\full.zip",
-  "archiveBytes": 13747556962,
-  "target": "C:\\Users\\LENOVO\\Documents\\ChatGPT\\第二大脑\\test-results\\final-large-recovery-1796389589793",
+  "at": "2026-12-04T13:45:39.298Z",
+  "archive": "C:\\Users\\LENOVO\\Documents\\ChatGPT\\第二大脑\\test-results\\general-scale-1796361311313\\recovered\\history\\export-NVh50w\\full.zip",
+  "archiveBytes": 13747553209,
+  "target": "C:\\Users\\LENOVO\\Documents\\ChatGPT\\第二大脑\\test-results\\final-large-recovery-1796391576027",
   "projectId": "7802f3ea-32a6-4b7c-85a8-be1a06fcafef",
   "courses": 60,
   "knowledge": 12000,
   "members": 24000,
   "maps": 180,
   "documents": 24180,
-  "histories": 86,
-  "auditEvents": 150,
-  "attachmentBytes": 13000000000,
-  "elapsedMs": 283812.85150000005,
-  "peakRss": 734760960
+  "histories": 89,
+  "auditEvents": 151,
+  "attachmentBytes": 13000000070,
+  "elapsedMs": 361202.1269,
+  "peakRss": 684974080
 }
