@@ -1,0 +1,59 @@
+{
+  "at": "2026-12-04T04:50:53.533Z",
+  "root": "C:\\Users\\LENOVO\\Documents\\ChatGPT\\第二大脑\\test-results\\scale-primitives-1796359798521",
+  "seed": "second-brain-stage0-2026-12-04",
+  "node": "v22.23.2",
+  "platform": "win32",
+  "cpu": "Intel(R) Core(TM) i7-14650HX",
+  "totalMemory": 16890322944,
+  "freeBefore": 222136020992,
+  "files": 9,
+  "attachmentBytes": 4500000000,
+  "boundaryBytes": 500000000,
+  "archiveBytes": 4500002825,
+  "peakServerRssBytes": 687779840,
+  "elapsedMs": 55006.4287,
+  "hashes": {
+    "assets/file-0": {
+      "size": 500000000,
+      "hash": "5fa894c3c7c2ca25f00d0d05f95c6bdb3fd57c8246bf9ff8b922ae6e87a228f2"
+    },
+    "assets/file-1": {
+      "size": 500000000,
+      "hash": "1cef30545b69b1e038d3229e8b83f72b847b7d684afdef59aa3e6aedf4ace3a0"
+    },
+    "assets/file-2": {
+      "size": 500000000,
+      "hash": "aef729c56a444c3be7232ede36e1093e281417d9d690c340f37418a13c544e6f"
+    },
+    "assets/file-3": {
+      "size": 500000000,
+      "hash": "5705a17b07fb0d2bbc234a92b8fe5f8a55cfeba27e60f157bed37784585c5a79"
+    },
+    "assets/file-4": {
+      "size": 500000000,
+      "hash": "14a3ccaa39b8c2d5770637e030b562e582bb242cd430dfdd111ee44a49277f25"
+    },
+    "assets/file-5": {
+      "size": 500000000,
+      "hash": "e2ab9a44953f8612cea093a935188ca025b8bf04f23a425a0d2c9c87f3c7f271"
+    },
+    "assets/file-6": {
+      "size": 500000000,
+      "hash": "9f6755798cf194ae2efce563f84c6b3e4016ce3ee16c632a04447f2ba38d06c0"
+    },
+    "assets/file-7": {
+      "size": 500000000,
+      "hash": "b2dc950b8bba8a572db46c48aa3a6e5c292d85b9d18aabc34e7b147f93959dec"
+    },
+    "assets/file-8": {
+      "size": 500000000,
+      "hash": "55ee1ae056dde644dd5c2197ed4fb9fbae0e1ed9632863f547ce2f9f160b81f4"
+    }
+  },
+  "httpRoundTrip": {
+    "size": 500000000,
+    "hash": "5fa894c3c7c2ca25f00d0d05f95c6bdb3fd57c8246bf9ff8b922ae6e87a228f2"
+  },
+  "overLimitRejected": true
+}

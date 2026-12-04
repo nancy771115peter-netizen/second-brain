@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-04T13:40:54.224Z",
+  "archive": "C:\\Users\\LENOVO\\Documents\\ChatGPT\\第二大脑\\test-results\\general-scale-1796361311313\\recovered\\history\\export-GW0DAK\\course.zip",
+  "target": "C:\\Users\\LENOVO\\Documents\\ChatGPT\\第二大脑\\test-results\\general-scale-1796361311313\\course-import-1796391589931",
+  "archiveBytes": 5506706537,
+  "courses": 1,
+  "knowledge": 400,
+  "members": 400,
+  "courseNotes": 200,
+  "maps": 3,
+  "assetBytes": 5500000070,
+  "assetIds": [
+    "asset-0",
+    "asset-1",
+    "asset-2",
+    "asset-3",
+    "asset-4",
+    "asset-5",
+    "asset-6",
+    "asset-7",
+    "asset-8",
+    "asset-9",
+    "native-image-proof",
+    "asset-25"
+  ],
+  "nativeImages": 2,
+  "nativeAttachments": 1,
+  "nativeBrushes": 1,
+  "verifiedDocuments": 603,
+  "peakProcessRss": 225501184,
+  "elapsedMs": 64250.992699999995,
+  "verified": true
+}

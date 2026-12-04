@@ -1,0 +1,8 @@
+import {it,expect} from 'vitest';import {committedState} from '../src/workspace-state';import type {WorkspaceState} from '../src/model-v2';
+it('publishes new navigation containers after creation, rename and removal without mutating the previous committed view',()=>{
+ const before:WorkspaceState={schemaVersion:2,id:'project',revision:0,epoch:1,courses:{},folders:{},members:{},nodes:{},boards:{},relations:{},resources:{},suggestions:{},batches:{}};
+ const course={id:'course',sourceProject:'project',title:'新课程',order:0,archived:false},node={id:'node',sourceProject:'project',title:'新知识',summary:'',type:'concept' as const,docId:'body',revision:1},member={id:'member',sourceProject:'project',courseId:'course',nodeId:'node',folderId:null,order:0};
+ const created=committedState(before,{revision:1,epoch:1,documents:{},changes:[{kind:'courses',id:course.id,value:course},{kind:'nodes',id:node.id,value:node},{kind:'members',id:member.id,value:member}]});expect(before.courses).toEqual({});expect(created.courses).not.toBe(before.courses);expect(created.members).not.toBe(before.members);expect(created.boards).toBe(before.boards);expect(Object.values(created.nodes).map(n=>n.title)).toEqual(['新知识']);
+ const renamed=committedState(created,{revision:2,epoch:1,documents:{},changes:[{kind:'nodes',id:node.id,value:{...node,title:'改名后知识'}}]});expect(created.nodes.node.title).toBe('新知识');expect(renamed.nodes.node.title).toBe('改名后知识');expect(renamed.courses).toBe(created.courses);
+ const removed=committedState(renamed,{revision:3,epoch:1,documents:{},changes:[{kind:'members',id:member.id,value:null}]});expect(Object.keys(renamed.members)).toEqual(['member']);expect(removed.members).toEqual({});
+});

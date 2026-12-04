@@ -1,0 +1,67 @@
+{
+  "at": "2026-12-04T04:51:06.441Z",
+  "catalogCount": 24180,
+  "loads": [
+    "knowledge-0",
+    "course-note-0",
+    "board-0",
+    "knowledge-0",
+    "board-0"
+  ],
+  "firstOpenReads": 1,
+  "peakActive": 3,
+  "activeAfterClose": 0,
+  "undoRedo": true,
+  "math": true,
+  "image": true,
+  "pen": true,
+  "sharedIdentity": true,
+  "independentCourseNote": true,
+  "elapsedMs": 1425.2000000178814,
+  "browserMemory": {
+    "usedJSHeapSize": 74446613,
+    "totalJSHeapSize": 84879217
+  },
+  "before": {
+    "state": {
+      "revision": 1,
+      "epoch": 1
+    },
+    "reads": 0,
+    "count": {
+      "n": 24180
+    },
+    "memory": {
+      "rss": 498425856,
+      "heapTotal": 289411072,
+      "heapUsed": 253013000,
+      "external": 65409864,
+      "arrayBuffers": 9278579
+    }
+  },
+  "after": {
+    "state": {
+      "revision": 4,
+      "epoch": 1
+    },
+    "reads": 11,
+    "count": {
+      "n": 24180
+    },
+    "memory": {
+      "rss": 509460480,
+      "heapTotal": 294191104,
+      "heapUsed": 267468856,
+      "external": 69946399,
+      "arrayBuffers": 13813026
+    }
+  },
+  "serverReads": 11,
+  "serverMemory": {
+    "rss": 509460480,
+    "heapTotal": 294191104,
+    "heapUsed": 267530648,
+    "external": 69955561,
+    "arrayBuffers": 13822188
+  }
+}

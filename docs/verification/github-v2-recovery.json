@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-04T05:35:55.434Z",
+  "repository": "nancy771115peter-netizen/ai-projects",
+  "branch": "codex/second-brain-backup",
+  "commit": "0e0d9b1c4542ba5d64785ca8b52dab0e87392ad5",
+  "retrievedFiles": 48,
+  "courses": 2,
+  "knowledge": 1,
+  "maps": 1,
+  "courseNotes": 2,
+  "nativeDocuments": 4,
+  "allEntitiesAndNativeBytesEqual": true,
+  "missingAssets": [
+    "dc929afa-98ec-4558-a633-0d0272b9f50b",
+    "asset-f9eba1f0-e020-4bbf-a37c-a4b06045f78b"
+  ],
+  "targetDirectory": "C:\\Users\\LENOVO\\Documents\\ChatGPT\\第二大脑\\test-results\\github-v2-recovery"
+}

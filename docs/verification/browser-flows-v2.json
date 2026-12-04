@@ -1,0 +1,139 @@
+{
+  "at": "2026-12-04T13:36:12.535Z",
+  "method": "CUA UI observations plus assertions against durable loopback state; all workspaces isolated.",
+  "nativeConversion": {
+    "id": "563933a7-be57-4293-9a6c-3d2d014b2be9",
+    "paragraphLengths": [
+      16,
+      3287
+    ],
+    "tailPreserved": true
+  },
+  "courseLifecycle": {
+    "archiveSharedUpdate": true,
+    "trashRestoreMapAndNotes": true,
+    "sourceCourses": [
+      {
+        "id": "ed73bd61-9e57-438e-a9cc-1845e0fabd5d",
+        "title": "线性代数",
+        "archived": true
+      },
+      {
+        "id": "115d6384-1df9-4bc4-b991-b54e6ec62193",
+        "title": "高等代数",
+        "archived": false
+      },
+      {
+        "id": "00762111-ef71-42d1-b7ec-ffeb47ba4097",
+        "title": "课程交换验收",
+        "archived": false
+      }
+    ]
+  },
+  "ai": {
+    "statuses": [
+      {
+        "reason": "浏览器验收 reject",
+        "status": "rejected"
+      },
+      {
+        "reason": "浏览器验收 defer",
+        "status": "deferred"
+      },
+      {
+        "reason": "浏览器验收 accept",
+        "status": "accepted"
+      },
+      {
+        "reason": "浏览器验收 append",
+        "status": "accepted"
+      }
+    ],
+    "duplicateBeforeAppendCount": 3,
+    "wrongProjectRejected": true,
+    "staleAdoptDisabled": true,
+    "notes": [
+      {
+        "course": "线性代数",
+        "id": "note-f86b6d6c-d401-43a5-a056-1233166d54b3",
+        "text": "线性代数老师的课堂例子。\n只追加到线性代数的审核笔记。"
+      },
+      {
+        "course": "高等代数",
+        "id": "note-2eeff752-c41a-4e5b-89cf-9946047e3ecb",
+        "text": "高等代数课的抽象例子，独立保存。"
+      }
+    ]
+  },
+  "courseImport": {
+    "projectId": "53cf0f3c-a078-4948-a10c-9e56d480169a",
+    "revision": 2,
+    "epoch": 3,
+    "title": "包内知识",
+    "summary": "课程包最初概要",
+    "nativeTitle": "包内知识",
+    "nativeParagraphs": [
+      "课程包最初概要导入原生正文选中版本。"
+    ],
+    "cancelKeptRevision": 1,
+    "adoptionRevision": 2,
+    "oldWindowRejected": true,
+    "draftRetained": true
+  },
+  "outage": {
+    "port": 4322,
+    "baseline": 85,
+    "retryRevision": 86,
+    "unsavedTextRetained": true
+  },
+  "concurrency": {
+    "baseline": 86,
+    "firstCommit": 87,
+    "mergeCommit": 88,
+    "bothNativeEditsRetained": true
+  },
+  "freshLargeRecovery": {
+    "port": 4324,
+    "formulaRendered": true,
+    "mergedBodyVisible": true,
+    "independentCourseNoteVisible": true,
+    "noPageErrors": true
+  },
+  "mixedNative": [
+    {
+      "id": "knowledge-0",
+      "images": 1,
+      "attachments": 0,
+      "brushes": 0,
+      "dependencies": {
+        "assets": [
+          "native-image-proof"
+        ],
+        "documents": []
+      }
+    },
+    {
+      "id": "note-0",
+      "images": 1,
+      "attachments": 1,
+      "brushes": 0,
+      "dependencies": {
+        "assets": [
+          "native-image-proof",
+          "asset-25"
+        ],
+        "documents": []
+      }
+    },
+    {
+      "id": "board-0-0",
+      "images": 0,
+      "attachments": 0,
+      "brushes": 1,
+      "dependencies": {
+        "assets": [],
+        "documents": []
+      }
+    }
+  ]
+}

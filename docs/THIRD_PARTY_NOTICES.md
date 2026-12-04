@@ -131,8 +131,10 @@ BlockSuite packages are MPL-2.0. Source: https://github.com/toeverything/blocksu
 | bail | 2.0.2 | MIT | [upstream](wooorm/bail) |
 | balanced-match | 4.0.4 | MIT | [upstream](git://github.com/juliangruber/balanced-match) |
 | base64-arraybuffer | 1.0.2 | MIT | [upstream](https://github.com/niklasvh/base64-arraybuffer) |
+| better-sqlite3 | 13.2.0 | MIT | [upstream](git://github.com/WiseLibs/better-sqlite3) |
 | body-parser | 2.4.0 | MIT | [upstream](expressjs/body-parser) |
 | brace-expansion | 5.1.2 | MIT | [upstream](https://github.com/juliangruber/brace-expansion) |
+| buffer-crc32 | 1.0.0 | MIT | [upstream](git://github.com/brianloveswords/buffer-crc32) |
 | bytes | 3.1.2 | MIT | [upstream](visionmedia/bytes.js) |
 | call-bind-apply-helpers | 1.0.2 | MIT | [upstream](https://github.com/ljharb/call-bind-apply-helpers) |
 | call-bound | 1.0.4 | MIT | [upstream](https://github.com/ljharb/call-bound) |
@@ -268,6 +270,7 @@ BlockSuite packages are MPL-2.0. Source: https://github.com/toeverything/blocksu
 | ms | 2.1.3 | MIT | [upstream](vercel/ms) |
 | nanoid | 5.1.16 | MIT | [upstream](ai/nanoid) |
 | negotiator | 1.1.0 | MIT | [upstream](jshttp/negotiator) |
+| node-addon-api | 8.9.2 | MIT | [upstream](git://github.com/nodejs/node-addon-api) |
 | object-inspect | 1.14.0 | MIT | [upstream](ssh://github.com/inspect-js/object-inspect) |
 | on-finished | 2.4.2 | MIT | [upstream](jshttp/on-finished) |
 | once | 1.4.0 | ISC | [upstream](git://github.com/isaacs/once) |
@@ -277,6 +280,7 @@ BlockSuite packages are MPL-2.0. Source: https://github.com/toeverything/blocksu
 | parseurl | 1.3.3 | MIT | [upstream](pillarjs/parseurl) |
 | path-to-regexp | 8.4.2 | MIT | [upstream](https://github.com/pillarjs/path-to-regexp) |
 | pdf-lib | 1.17.1 | MIT | [upstream](https://github.com/Hopding/pdf-lib) |
+| pend | 1.2.0 | MIT | [upstream](git://github.com/andrewrk/node-pend) |
 | property-information | 7.2.0 | MIT | [upstream](wooorm/property-information) |
 | proxy-addr | 2.0.8 | MIT | [upstream](jshttp/proxy-addr) |
 | qs | 6.17.1 | BSD-3-Clause | [upstream](https://github.com/ljharb/qs) |
@@ -344,6 +348,8 @@ BlockSuite packages are MPL-2.0. Source: https://github.com/toeverything/blocksu
 | wrappy | 1.0.2 | ISC | [upstream](https://github.com/npm/wrappy) |
 | write-file-atomic | 8.0.0 | ISC | [upstream](https://github.com/npm/write-file-atomic) |
 | y-protocols | 1.0.7 | MIT | [upstream](https://github.com/yjs/y-protocols) |
+| yauzl | 3.4.0 | MIT | [upstream](https://github.com/thejoshwolfe/yauzl) |
+| yazl | 3.3.1 | MIT | [upstream](https://github.com/thejoshwolfe/yazl) |
 | yjs | 13.6.33 | MIT | [upstream](https://github.com/yjs/yjs) |
 | zod | 3.25.76 | MIT | [upstream](https://github.com/colinhacks/zod) |
 | zwitch | 2.0.4 | MIT | [upstream](wooorm/zwitch) |
