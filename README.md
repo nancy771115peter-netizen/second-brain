@@ -1,5 +1,7 @@
 # 知序 · 第二大脑
 
+项目源码仓库：[nancy771115peter-netizen/second-brain](https://github.com/nancy771115peter-netizen/second-brain)（私有）。
+
 个人本机多课程知识工作台。课程按章节、小节组织；同一知识可显式跨课程共享正文、概要、资料与语义关系，各课程的补充笔记和地图布局独立。新目录从空白开始，已有试点数据保留身份并迁移。复用 BlockSuite、Yjs、Ant Design、SQLite 和流式 ZIP64，没有复制整个 Nodum 或 AFFiNE 应用。
 
 v0.2.0 功能、容量与恢复验收已通过，默认旧库已保留内容安全升级。实际证据、测量边界和发布备份回执见 [进度](docs/PROGRESS.md)。

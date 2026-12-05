@@ -1,5 +1,7 @@
 # 第二大脑通用版交接
 
+2026-12-05补充：独立私有源码仓库为 https://github.com/nancy771115peter-netizen/second-brain ，本机origin已连接。最新使用说明见使用说明.md。旧ai-projects中的源码归档和知识版本继续保留；知识数据与附件不随本源码仓库上传。
+
 2026-12-04 23:00 Asia/Shanghai。工作区 C:\Users\LENOVO\Documents\ChatGPT\第二大脑，分支codex/second-brain。用户已接受的通用版计划阶段0—6已完成，不需要重新需求访谈或继续历史已解决待办。
 
 先读ACCEPTED_PLAN.md、PROGRESS.md、ACCEPTANCE.md。PROGRESS_HISTORY.md及PILOT_*是历史记录，里面的旧待办不代表当前状态。Pages计划page_e114e2a184c0819188530072be6fa2d9已标记done，元数据修订3。
