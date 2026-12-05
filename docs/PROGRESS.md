@@ -56,3 +56,7 @@ Windows11、i7-14650HX、约16GB内存、Node22.23.2。原始样本和方法在 
 ## 独立源码仓库
 
 2026-12-05按用户请求新建私有仓库 https://github.com/nancy771115peter-netizen/second-brain ，本机origin指向该仓库。完整项目源码、测试、锁文件、第三方许可、验收记录与最新使用说明一同管理，保留本机既有提交历史。data、附件、backups、test-results、node_modules、dist和环境文件由.gitignore排除；正式知识与完整磁盘备份继续按原方案分别保存。
+
+用户随后将独立源码仓库公开，并授权按推荐落实MIT许可。新增根LICENSE、包与锁文件根MIT元数据、贡献指南，README说明原创代码与第三方许可边界，去除当前仓库仍为私有的说明。BlockSuite的MPL 2.0和既有第三方声明/许可文本保留，不改应用行为或正式数据。package.json的private字段仍用于防止意外发布npm包，不控制GitHub可见性。
+
+本次许可与文档变更核对22处本地链接、代码块闭合、MIT包元数据与版权声明、git diff --check，全部通过；第三方许可文件未改动。没有应用代码改动，无需重复原功能与大容量测试。

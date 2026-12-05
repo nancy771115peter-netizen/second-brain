@@ -1,6 +1,6 @@
 # 知序 · 第二大脑
 
-项目源码仓库：[nancy771115peter-netizen/second-brain](https://github.com/nancy771115peter-netizen/second-brain)（私有）。
+项目源码仓库：[nancy771115peter-netizen/second-brain](https://github.com/nancy771115peter-netizen/second-brain)。欢迎反馈问题和参与改进，见 [贡献指南](CONTRIBUTING.md)。
 
 个人本机多课程知识工作台。课程按章节、小节组织；同一知识可显式跨课程共享正文、概要、资料与语义关系，各课程的补充笔记和地图布局独立。新目录从空白开始，已有试点数据保留身份并迁移。复用 BlockSuite、Yjs、Ant Design、SQLite 和流式 ZIP64，没有复制整个 Nodum 或 AFFiNE 应用。
 
@@ -96,3 +96,9 @@ npx tsx scripts/restore-git-v2.ts --source 'D:\SecondBrainBackup\second-brain-ve
 - [验收记录](docs/ACCEPTANCE.md)
 - [依赖与许可](docs/DEPENDENCIES.md)
 - [实测进度](docs/PROGRESS.md)
+
+## 开源许可
+
+项目原创代码及随附原创文档采用 [MIT许可证](LICENSE)，允许使用、修改、分发和商用，须保留版权与许可声明。
+
+第三方依赖沿用各自许可证，项目MIT许可不替换第三方许可。BlockSuite为MPL 2.0，具体版本和源码获取方式见 [第三方声明](docs/THIRD_PARTY_NOTICES.md)，许可原文见 [第三方许可文本](docs/THIRD_PARTY_LICENSES.txt)。分发包含这些依赖的构建产物时，也需履行相应声明与源码提供义务。
